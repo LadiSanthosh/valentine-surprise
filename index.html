@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question for You... 💌</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.15);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff4b6e;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Dancing Script', cursive;
+        }
+        /* h1 span {
+            font-family: inherit;
+        } */
+         #partnerName {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.6rem;
+    color: #d6335c;
+    text-shadow: 0 0 10px rgba(255, 75, 110, 0.6);
+}
+/* #partnerName {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.6rem;
+    color: #d6335c;
+    text-shadow: 0 0 10px rgba(255, 75, 110, 0.6);
+} */
+
+
+
+        #proposalMsg {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #d6335c;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            font-weight: 400;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            outline: none;
+        }
+
+        .btn-yes {
+            background: #ff4b6e;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 75, 110, 0.3);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            background: #e63e5d;
+        }
+
+        .btn-no {
+            background: #f1f1f1;
+            color: #666;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .pop-in {
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Floating Hearts */
+        .floating-heart {
+            position: absolute;
+            color: #ff4b6e;
+            opacity: 0.6;
+            top: 100vh;
+            animation: floatUp linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-120vh) rotate(360deg);
+            }
+        }
+
+        /* Loading */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #ff4b6e;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .shayari-box {
+            background: #fff0f3;
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px dashed #ff4b6e;
+            margin-bottom: 2rem;
+            font-style: italic;
+            color: #d6335c;
+        }
+
+        .heart-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .valentine-media {
+            max-width: 150px;
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .plead-msg {
+            display: block;
+            width: 100%;
+            margin-top: 15px;
+            color: #ff4b6e;
+            font-size: 0.95rem;
+            font-weight: 500;
+            min-height: 24px;
+            /* Prevent layout jump */
+            transition: opacity 0.3s;
+        }
+
+        .no-bg {
+            box-shadow: none !important;
+            background: transparent !important;
+            border-radius: 0 !important;
+        }
+
+        .emoji-icon {
+            height: 1.2em;
+            vertical-align: sub;
+            margin: 0 4px;
+            display: inline-block;
+        }
+
+        .date-section {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .special-msg {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #ff4d6d;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        input[type="date"] {
+            padding: 8px;
+            border-radius: 8px;
+            border: 2px solid #ff4d6d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card" id="mainCard">
+        <div class="loader" id="loader"></div>
+
+        <!-- Error State -->
+        <div id="errorState" class="hidden">
+            <h1>Oops! 💔</h1>
+            <p id="errorMsg">Something went wrong...</p>
+        </div>
+
+        <!-- Stage 1: Proposal -->
+        <div id="stage1" class="hidden fade-in">
+            <h1>Hey <span id="partnerName"></span> <img
+                    src="https://em-content.zobj.net/source/apple/391/sparkling-heart_1f496.png" class="emoji-icon"
+                    alt="💖"></h1>
+            <p id="proposalMsg">Will you be my Valentine?</p>
+            <div class="btn-group">
+                <button class="btn-yes" onclick="nextStage()">Hanji <img
+                        src="https://em-content.zobj.net/source/apple/391/red-heart_2764-fe0f.png" class="emoji-icon"
+                        alt="❤️"></button>
+                <button class="btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No<img
+                        src="https://em-content.zobj.net/source/apple/391/see-no-evil-monkey_1f648.png"
+                        class="emoji-icon" alt="🙈"></button>
+            </div>
+            <p id="pleadMessage" class="plead-msg"></p>
+        </div>
+
+        <!-- Stage 2: Confirmation -->
+        <div id="stage2" class="hidden">
+            <video src="kisses.mp4" autoplay loop muted playsinline class="valentine-media"></video>
+            <h1>Naku telusu Kanna! <img src="https://em-content.zobj.net/source/apple/391/red-heart_2764-fe0f.png"
+                    class="emoji-icon" alt="❤️"></h1>
+            <p> Nen antey istamey anamata hehe <img
+                    src="https://em-content.zobj.net/source/apple/391/see-no-evil-monkey_1f648.png" class="emoji-icon"
+                    alt="🙈"><br>
+                aa kinda button okasari click cheyu kanna
+            </p>
+            <button class="btn-yes" onclick="checkSpecialDate()">Secret Message <img
+                    src="https://em-content.zobj.net/source/apple/391/love-letter_1f48c.png" class="emoji-icon"
+                    alt="💌"></button>
+        </div>
+        <div id ='calendarSection' class ='hidden'>
+            <h3>Select a Special Date 💕</h3>
+            <input type="date" id="specialDate" onchange="checkSpecialDate()" />
+            <div id="specialMessage"></div>
+        </div>
+        <!-- Stage 3: Shayari -->
+        <div id="stage3" class="hidden">
+            <img src="doggy.png" alt="Cute Doggy" class="valentine-media no-bg">
+            <div class="shayari-box" id="shayariText"></div>
+            <button class="btn-yes" onclick="nextShayari()">Next <img
+                    src="https://em-content.zobj.net/source/apple/391/sparkling-heart_1f496.png" class="emoji-icon"
+                    alt="💖"></button>
+        </div>
+    </div>
+
+    <script>
+        // Use document.body to spawn hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's'; // 2-5s
+            heart.style.fontSize = Math.random() * 1.5 + 0.5 + 'rem'; // 0.5-2rem
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Spawn hearts every 800ms to be less distracting but still there
+        setInterval(createFloatingHeart, 800);
+
+        // Constants & Data
+        const shayaris = [
+            "Neevu lekunda enduko manasu ashantiga undi?<br>Neeve enduku naa avasaramayyavo?<br>Inta andamaina bhaavana bhrama kaadu,<br>Nijangaane neevu ento andanga unnaavu <img src='https://em-content.zobj.net/source/apple/391/red-heart_2764-fe0f.png' class='emoji-icon' alt='❤️'>",
+
+            "Nee hrudaya spandanale naa jeevitam katha,<br>Naa jeevitamlo neevu oka mukhyamaina bhaagam,<br>Naa prema maatlake parimitam kaadu,<br>Nee aatma tho naa aatma ki unna anubandhame adi. <img src='https://em-content.zobj.net/source/apple/391/two-hearts_1f495.png' class='emoji-icon' alt='💕'>",
+
+            "Ninnu entagaano premistunnano telusuko,<br>Naa jeevitam neevenani ardham chesuko,<br>Neeku ivvadaniki naa daggara emi ledu,<br>Kaavalante naa praaname adugu! <img src='https://em-content.zobj.net/source/apple/391/rose_1f339.png' class='emoji-icon' alt='🌹'>",
+
+            "Kallu kalisina ventane prema puttutundi,<br>Paapalu etthe manasu cheppestundi,<br>Nee aakarshanalo edo maaya undi,<br>Ajnaatudaina mana hakdaarudaipotadu. <img src='https://em-content.zobj.net/source/apple/391/smiling-face-with-heart-eyes_1f60d.png' class='emoji-icon' alt='😍'>"
+        ];
+
+        const specialDates = {
+            "2026-02-14": "Happy Valentine's Day Kanna 💖",
+            "2025-09-07": "Mana first meet gurthu undaa? 🥹 <br> Epatiki marchipolenu idi <br> You made my decision to change 💖<br> Alanti conversation life long natho vundali naku kavali anipinchindi",
+            "2025-10-26": "Mimmalni malli meet avtuna anni chala excitement 😍 <br> Beard tesesa pichi ga geddam anipinchindi intlo tittina tiyanu 😢 <br> Kotha shoes vesukuna usual ga special days key vaduta kothavi emina 💓 <br> Meru life lo special person ani feel ayyanu so 😘",
+            "2025-10-31": "Meru direct ga adigesaru, ok na kada ani shock nen 🤯 <br> Kani apudu ardam nen kuda mek ok ani 😊",
+            "2025-08-15": "Independence Day kanna, nuvve naa freedom ❤️",
+            "2025-11-21": "Me husband ani annanu ee roju 👩‍❤️‍👨<br> First time \"oye\" ani message chesaru 🥰",
+            "2025-12-10": "Meku First time chocolate ichanu ee roju 🍫 <br> Meku punugulu kosam ani abadam cheppanu sorry 🥲 <br> nen punugulu pagalu ni kadu vasavi pagalu ni 😋",
+            "2025-12-19": "Meru naku chocklate icharu ee roju 🍫 <br> Manam pics tisukunam eroju first time temple lo tesaka idhey malli 📸",
+            "2025-12-22": "First time letter ichanu ee roju 💌 <br> bangles kuda ichanu kani selection cheyadam telidu size telidu so sorry 🥲",
+            "2025-12-27": "Manam first time movie ki vellam eeroju 🎬 <br> Eroju theater lo na hand pattukunaru chala baga anipinchindi 🦋",
+            "2025-12-28": "Phoneix Mall ki vellamu asalu marchipolenu, Me actions konni chinna pillala cute ga anipinchai <br> super ga ready ayyaru iddaram matching vesamu 😍 <br> Manchi manchi pics tesukunamu <br> Rameswaram lo meku food tinipincha 😋",
+            "2025-12-31": "New Year kada ani 🎉 Night vastanu antey No ani chepparu nen first aliganu me pi 😠 <br> Night nidrapoya phone silent lo pettesi 📵" ,
+            "2026-01-01": "New Year Day, New Beginnings! <br> Nuvvu naku chala special ani feel ayyanu, I hope this year brings us even closer 💖",
+            "2026-01-08": "Me bday mundu roju chala places tiriga aa mundu week gifts ki cakes roses kosam bag pattukoni marthali antha tiriga 🥲",
+            "2026-01-09": "Me bday eroju 🎂, Na kannamma puttiroju me happiness smile chusi napudu na mekosam inka inka happy cheyali anipinchindi <br> I love You Kannamma ❤️ <br> Chinna word ey naku peddga ela cheppalo telidu <br> Mepi Vunna premani cheppadaniki vunna anni padalu saripovu kuda 😍",
+            "2026-01-10": "Na phone paduayindi day antha chala dull ayyanu 😭 <br> Tcs event ayyaka Zudio ki vellamu <br> Nannu \"Santosh\" ani pilicharu 👩‍❤️‍👨",
+            "2026-01-11": "Mana engagement rings konnamu 💍<br> Meku saree kuda tesukunamu meru saree lo bagunaru kanna 😇",
+            "2026-01-18": "Malli Rameswaram ki vellamu, Pongal tesukunamu <br> Meru naku tinipincharu first time 👩‍❤️‍💋‍👨 <br> Tq kanna ",
+            "2026-02-02": "Meru Intiki velipotunaru <br> Nen chala miss avtuna mimalni 😢 <br> Ikada meku okati cheppali(idi tarvata chpeta) 😔",
+            "2026-02-11": "Eroju Na birthday 🎂,<br> Na kannamman naku first time video call chesaru <br> So happy mimalni chala rojula tarvata chusa 😃",
+            "2026-02-13": "Eroju meru ichina shoes vochai 👟 <br> Chala nachchindi, naku kuda chala ishtamina color 😍 <br> Na 2nd best gift , First di merey So lucky to have you in my life 💖",
+            "2026-02-14": "Happy Valentine's Day Kanna 💖  <br>💞I love You💞 <br>💞I love You💞<br>💞I love You💞<br>💞I love You💞<br>💞I love You💞<br>💞I love You💞<br>💞I love You💞<br>💞I love You💞<br>💞I love You💞<br>💞I love You💞<br>💞I love You💞<br>💞I love You💞<br>💞I love You💞<br>💞I love You💞",
+        };
+
+
+        const noMessages = [
+            "Na bujji kada <img src='https://em-content.zobj.net/source/apple/391/crying-face_1f622.png' class='emoji-icon' alt='😢'>",
+            "Na devatha kada<img src='https://em-content.zobj.net/source/apple/391/broken-heart_1f494.png' class='emoji-icon' alt='💔'>",
+            "Tappu kada nana ala <img src='https://em-content.zobj.net/source/apple/391/pleading-face_1f97a.png' class='emoji-icon' alt='🥺'>",
+            "Na chitti kada <img src='https://em-content.zobj.net/source/apple/391/unamused-face_1f612.png' class='emoji-icon' alt='😒'>",
+            "Please thallulu... <img src='https://em-content.zobj.net/source/apple/391/pleading-face_1f97a.png' class='emoji-icon' alt='🥺'><img src='https://em-content.zobj.net/source/apple/391/red-heart_2764-fe0f.png' class='emoji-icon' alt='❤️'>",
+            "Na Bangaram kada <img src='https://em-content.zobj.net/source/apple/391/wilted-flower_1f940.png' class='emoji-icon' alt='🥀'>",
+            "Good girl kada nv<img src='https://em-content.zobj.net/source/apple/391/pleading-face_1f97a.png' class='emoji-icon' alt='🥺'>",
+            "Oppukondi Maharani<img src='https://em-content.zobj.net/source/apple/391/pleading-face_1f97a.png' class='emoji-icon' alt='🥺'>",
+            "Pakka promise, happy ga chusukunta<img src='https://em-content.zobj.net/source/apple/391/crossed-fingers_1f91e.png' class='emoji-icon' alt='🤞'>",
+            "Choclates ista meku ok cheppandi <img src='https://em-content.zobj.net/source/apple/391/chocolate-bar_1f36b.png' class='emoji-icon' alt='🍫'>",
+            "Na chitti gundey ni badha pettakandi <img src='https://em-content.zobj.net/source/apple/391/broken-heart_1f494.png' class='emoji-icon' alt='💔'>",
+            "No cheptey naku edupu vochestadi <img src='https://em-content.zobj.net/source/apple/391/loudly-crying-face_1f62d.png' class='emoji-icon' alt='😭'>",
+            "Chala istam andi meru antey <img src='https://em-content.zobj.net/source/apple/391/red-heart_2764-fe0f.png' class='emoji-icon' alt='❤️'>",
+            "Na Kannamma Kada <img src='https://em-content.zobj.net/source/apple/391/see-no-evil-monkey_1f648.png' class='emoji-icon' alt='🙈'>"
+        ];
+
+        let currentShayariParams = 0;
+        let noCount = 0;
+
+        // Init
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+
+            // if (!id) {
+            //     showError("Invalid Link 💔");
+            //     return;
+            // }
+
+            try {
+                // const response = await fetch(`load.php?id=${id}`);
+                // Check if response is OK
+                // if (!response.ok) throw new Error('Network response was not ok');
+
+                // const result = await response.json();
+                data = {
+                    name: "Vasavi",
+                    message: "Will you be my Valentine?"
+                }
+                document.getElementById('loader').classList.add('hidden');
+                setupStage1(data);
+                // if (result.success && result.data) {
+                //     document.getElementById('loader').classList.add('hidden');
+                //     setupStage1(result.data);
+                // } else {
+                //     showError("Valentine not found 😢");
+                // }
+            } catch (err) {
+                console.error(err);
+                showError("Something went wrong 🥀");
+            }
+        });
+
+        function setupStage1(data) {
+            document.getElementById('partnerName').innerText = data.name;
+            // Keep default text if message is empty
+            if (data.message && data.message.trim() !== "") {
+                document.getElementById('proposalMsg').innerText = data.message;
+            }
+            document.getElementById('stage1').classList.remove('hidden');
+        }
+
+        function showError(msg) {
+            document.getElementById('loader').classList.add('hidden');
+            document.getElementById('errorState').classList.remove('hidden');
+            document.getElementById('errorMsg').innerText = msg;
+        }
+
+        // Logic
+        function moveNoButton() {
+            const btn = document.getElementById('noBtn');
+            const card = document.getElementById('mainCard');
+            const pleadMsg = document.getElementById('pleadMessage');
+
+            // Show new message
+            pleadMsg.innerHTML = noMessages[noCount % noMessages.length];
+            pleadMsg.classList.add('fade-in');
+            // Reset animation
+            setTimeout(() => pleadMsg.classList.remove('fade-in'), 500);
+
+            noCount++;
+
+            // Get viewport dimensions
+            const maxX = window.innerWidth - btn.offsetWidth - 20; // 20px padding
+            const maxY = window.innerHeight - btn.offsetHeight - 20;
+
+            let newX, newY;
+            let safe = false;
+            let attempts = 0;
+
+            // Try to find a spot that doesn't overlap the card
+            while (!safe && attempts < 20) {
+                newX = Math.random() * maxX;
+                newY = Math.random() * maxY;
+
+                // Check collision with card
+                const cardRect = card.getBoundingClientRect();
+
+                // Simple AABB collision detection
+                // Check if button rect (newX, newY) overlaps cardRect
+                if (
+                    newX + btn.offsetWidth < cardRect.left ||
+                    newX > cardRect.right ||
+                    newY + btn.offsetHeight < cardRect.top ||
+                    newY > cardRect.bottom
+                ) {
+                    safe = true;
+                }
+                attempts++;
+            }
+
+            // Apply position
+            btn.style.position = 'fixed';
+            btn.style.left = Math.max(10, newX) + 'px'; // Ensure at least 10px from edge
+            btn.style.top = Math.max(10, newY) + 'px';
+            btn.style.zIndex = '1000'; // Ensure it's on top
+        }
+
+        function nextStage() {
+            // Burst of hearts
+            for (let i = 0; i < 30; i++) setTimeout(createFloatingHeart, i * 50);
+
+            const stage1 = document.getElementById('stage1');
+            stage1.style.opacity = '0';
+            setTimeout(() => {
+                stage1.classList.add('hidden');
+                const stage2 = document.getElementById('stage2');
+                stage2.classList.remove('hidden');
+                stage2.classList.add('pop-in');
+            }, 500);
+        }
+
+        function goToShayari() {
+            const stage2 = document.getElementById('stage2');
+            stage2.classList.add('hidden');
+
+            const stage3 = document.getElementById('stage3');
+            stage3.classList.remove('hidden');
+            stage3.classList.add('pop-in');
+
+            // Show first shayari
+            document.getElementById('shayariText').innerHTML = shayaris[0];
+        }
+
+        function nextShayari() {
+            currentShayariParams++;
+            const text = shayaris[currentShayariParams % shayaris.length];
+
+            const box = document.getElementById('shayariText');
+            box.style.opacity = '0';
+
+            setTimeout(() => {
+                box.innerHTML = text;
+                box.style.opacity = '1';
+                box.classList.add('pop-in');
+                setTimeout(() => box.classList.remove('pop-in'), 500);
+            }, 300);
+        }
+        
+        function checkSpecialDate() {
+            const stage2 = document.getElementById('stage2');
+            stage2.classList.add('hidden');
+
+            const calendarSection = document.getElementById('calendarSection');
+            calendarSection.classList.remove('hidden');
+
+            const selectedDate = document.getElementById("specialDate").value;
+            const messageBox = document.getElementById("specialMessage");
+
+            if (specialDates[selectedDate]) {
+                messageBox.innerHTML = `
+            <div class="pop-in">
+                <h3>Special Message 💌</h3>
+                <p>${specialDates[selectedDate]}</p>
+            </div>
+        `;
+            } else if (selectedDate !== "") {
+                messageBox.innerHTML = `
+            <p>No special memory on this date 😜
+            But every day with you is special kanna ❤️</p>
+        `;
+            } else {
+                messageBox.innerHTML = "";
+            }
+        }
+
+    </script>
+</body>
+
+</html>
